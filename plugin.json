@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "marbat",
+	"version": "0.1.0",
+	"title": "Marbat",
+	"description": "The stable where the workers talk: connects Pi Roam to LAN inference slaves running Strata, shows who is working and who is idle."
+}
