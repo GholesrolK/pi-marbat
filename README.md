@@ -14,6 +14,25 @@ pi-roam plugin install git:github.com/GholesrolK/pi-marbat
 
 ## Install
 
+Marbat ships as two things — install the one(s) you need:
+
+**On a Pi Roam** (the plugin — tools, mentions, stall view, model-picker entries):
+
+```sh
+pi-roam plugin install git:github.com/GholesrolK/pi-marbat
+```
+
+**In the pi coding CLI** (the extension — `marbat_*` tools and `/marbat-*` commands; slaves live in
+`~/.config/marbat/slaves.json`):
+
+```sh
+pi install git:github.com/GholesrolK/pi-marbat
+```
+
+Both need Pi Roam / pi ≥ 1.11.0-ish era builds; the slaves just have to be reachable on the LAN.
+
+### Pi Roam details
+
 On each Pi (requires Pi Roam ≥ 1.11.0), from a terminal:
 
 ```sh

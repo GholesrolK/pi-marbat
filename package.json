@@ -10,6 +10,11 @@
 	"exports": {
 		"./contract": "./contract.ts"
 	},
+	"pi": {
+		"extensions": [
+			"./extension/index.ts"
+		]
+	},
 	"engines": {
 		"node": ">=26.15.1"
 	},
