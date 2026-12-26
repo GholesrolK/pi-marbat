@@ -31,6 +31,19 @@ npm install --ignore-scripts
 pi-roam plugin install .
 ```
 
+## For Pi agents
+
+A Pi agent can install marbat itself, given Work on This device:
+
+```js
+await tools.pi__control__plugins__install({ source: "git:github.com/GholesrolK/pi-marbat" });
+```
+
+After the plugin loads, the session's agents get `marbat__slave__make` and `marbat__slave__probe` in code mode
+(`api("marbat__slave")` lists them), and slaves are mentionable: `@<slave>` in a message expands to a live probe of
+that slave. To also give the person the slash commands, write the repo's `prompts/marbat-*.md` files to the session
+machine's `~/.config/pi/prompts/` (fetch them from this repository's `prompts/` folder).
+
 ## Use
 
 In any session, type:
@@ -40,8 +53,8 @@ In any session, type:
 - `/marbat-status` — who is resting 🟢, hard at work 🟣, off duty ⚪, missing ❌
 - `/marbat-rename <old> <new>` — rename a slave
 
-Agents get `marbat__slave__make` and `marbat__slave__probe` (code mode); each slave also has a stall view with an
-animated humanoid and a "Check now" button.
+Agents get `marbat__slave__make` and `marbat__slave__probe` (code mode) and `@<slave>` mentions (a live probe inline);
+each slave also has a stall view with an animated humanoid and a "Check now" button.
 
 Each Pi keeps its own slave list; the slaves just have to be reachable on the LAN from that Pi's machine.
 

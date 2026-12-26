@@ -10,6 +10,7 @@ import {
 	useAction,
 	useMessages,
 } from "@earendil-works/pi-roam/v1/web";
+import { thingMention } from "@earendil-works/pi-roam/v1/web/mentions";
 import { useState } from "react";
 import { SlaveKind, SlaveView } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -21,6 +22,8 @@ export default defineFacet((_host, self) => {
 		icon: ComputerIcon,
 		views: [{ id: SlaveView, title: messages.message("view"), area: "main", component: SlaveScreen, read: ["url"] }],
 	});
+	// Slaves in the composer's "Things here", with the kind's title and icon.
+	thingMention(self, SlaveKind, { title: messages.message("kindTitle"), icon: ComputerIcon });
 	self.contribute(Translations, messages.translations);
 });
 

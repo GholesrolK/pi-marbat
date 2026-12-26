@@ -40,8 +40,8 @@ export const SlaveKind = marbatPlugin.thing("slave", {
 		setUrl: method(obj({ url: str({ min: 1, max: 500 }) })),
 	},
 	ticks: {
-		read: { label: messages.message("tickRead"), gives: ["url"], atLeast: viewer },
-		write: { label: messages.message("tickWrite"), gives: ["read", "probe", "setUrl"], atLeast: participant },
+		read: { label: messages.message("tickRead"), gives: ["url", "probe"], atLeast: viewer },
+		write: { label: messages.message("tickWrite"), gives: ["read", "setUrl"], atLeast: participant },
 	},
 	input: obj({ url: str({ min: 1, max: 500 }) }),
 });

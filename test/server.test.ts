@@ -102,12 +102,14 @@ it("moves a slave to a new address with setUrl", async () => {
 	});
 });
 
-it("leaves a Viewer the address, not the probe", async () => {
+it("lets a Viewer probe (observation), not setUrl", async () => {
 	const slave = await makeSlave("El-Hajj", url);
 	const ann = await k.person("Ann");
 	await k.role(k.pi, slave, { kind: "person", person: ann.person }, "viewer");
-	await k.holding(ann, k.pi, slave, async (ref) => {
-		assert.equal(ref.probe, undefined);
+	await k.holding(ann, k.pi, slave, async (ref, ctx) => {
+		assert.equal(ref.setUrl, undefined);
+		const seen = await ref.probe!(ctx);
+		assert.equal(seen.online, true);
 		assert.notEqual(ref.url, undefined);
 	});
 });
