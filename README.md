@@ -6,7 +6,43 @@ Strata address — and its probe reads the slave's `/health` and `/status` live:
 who has no model loaded, who is missing. Observational by design: marbat never loads, starts or stops a model; it
 only tells you what it sees.
 
-Agents get `marbat__slave__make` and `marbat__slave__probe` (code mode); people get `/marbat-status` and
-`/marbat-add <name> <url>` prompt templates and a stall view per slave.
+## Install
+
+On each Pi (requires Pi Roam ≥ 1.11.0), from a terminal:
+
+```sh
+pi-roam plugin install git:github.com/GholesrolK/pi-marbat
+```
+
+or from the page: **Plugins → Add plugin → `git:github.com/GholesrolK/pi-marbat`**.
+
+Install a specific release instead (stable):
+
+```sh
+pi-roam plugin install git:github.com/GholesrolK/pi-marbat@v0.1.0
+```
+
+Working from a clone of the repo instead (developers):
+
+```sh
+git clone https://github.com/GholesrolK/pi-marbat.git
+cd pi-marbat
+npm install --ignore-scripts
+pi-roam plugin install .
+```
+
+## Use
+
+In any session, type:
+
+- `/marbat-add <name> <url>` — add a slave (e.g. `/marbat-add Salem http://192.168.1.21:8080`); it also registers
+  the slave in the model picker (`models.json`)
+- `/marbat-status` — who is resting 🟢, hard at work 🟣, off duty ⚪, missing ❌
+- `/marbat-rename <old> <new>` — rename a slave
+
+Agents get `marbat__slave__make` and `marbat__slave__probe` (code mode); each slave also has a stall view with an
+animated humanoid and a "Check now" button.
+
+Each Pi keeps its own slave list; the slaves just have to be reachable on the LAN from that Pi's machine.
 
 Leases, continuation and the stable dashboard are on the roadmap (`DESIGN.md`).
