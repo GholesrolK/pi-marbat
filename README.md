@@ -6,6 +6,12 @@ Strata address — and its probe reads the slave's `/health` and `/status` live:
 who has no model loaded, who is missing. Observational by design: marbat never loads, starts or stops a model; it
 only tells you what it sees.
 
+**Install on any Pi** (terminal, or paste to its agent):
+
+```sh
+pi-roam plugin install git:github.com/GholesrolK/pi-marbat
+```
+
 ## Install
 
 On each Pi (requires Pi Roam ≥ 1.11.0), from a terminal:
